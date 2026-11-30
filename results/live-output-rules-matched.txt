@@ -1,0 +1,28 @@
+episodes per setup                                  25
+measure                                          rules
+episodes finished (all tickets replied)             25
+episodes with a duplicate research                   0
+duplicate research runs, total                       0
+duplicate replies landed, total                      0
+log entries lost, total                              0
+episodes that lost a log entry                       0
+version retries, total                              22
+claim denials, total                               446
+handoffs rejected, total                             1
+reseller handoffs keeping the caveat             81/81
+correct verdicts / tickets                     143/150
+reseller tickets correct / replied               81/81
+claims released after a failure, total               0
+episodes stopped by team budget                      0
+inference 429 responses, total                       0
+inference calls that failed, total                   0
+invalid actions, total                              39
+worker runs that exited nonzero                      0
+workers that stopped: done                          75
+workers that stopped: budget                         0
+workers that stopped: deadline                       0
+workers that stopped: max_actions                    0
+model calls, mean per episode                     50.3
+tokens in, total                                316675
+tokens out, total                                50127
+seconds per episode, mean                         86.9

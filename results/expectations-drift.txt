@@ -1,0 +1,5 @@
+Written: 2026-11-20 11:24 IST
+
+Drift check. The rules follow-up scored 143/150 and ran on a different day than the main run, where single scored 135/150. I rerun single with the unchanged kit (25 episodes, seeds 0 to 24) to see whether the model itself changed between the two days.
+
+Decision rule, fixed now: if single scores 127 to 143 of 150, I report no evidence of drift. If it scores outside that range, I report drift as a possible contributor to the gap between the main run and the follow-up.

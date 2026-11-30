@@ -1,0 +1,1 @@
+Python 3.10.12 on Linux x86_64, November 19, 2026

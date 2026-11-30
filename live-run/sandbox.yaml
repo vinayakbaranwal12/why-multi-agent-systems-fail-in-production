@@ -1,0 +1,9 @@
+name: worker-1
+harness: none
+size: mars-1vcpu-1gb
+idle_timeout: 1h
+env:
+  MODEL: mistral-3-14B
+secrets:
+  API_TOKEN: set-with-secret-flag
+  MODEL_ACCESS_KEY: set-with-secret-flag

@@ -1,0 +1,4 @@
+single seed 0: replied 6/6, correct 5, calls 30, 90.9s
+naive seed 0: replied 6/6, correct 6, calls 74, 86.5s
+rules seed 0: replied 6/6, correct 4, calls 50, 47.5s
+elapsed_seconds=225

@@ -1,0 +1,10 @@
+ep0001 setup=single seed=0 replied=0/6 calls=0 handoff_rejected=0 claim_released=0 invalid=0
+ep0002 setup=single seed=0 replied=6/6 calls=56 handoff_rejected=0 claim_released=13 invalid=13
+ep0003 setup=naive seed=0 replied=6/6 calls=112 handoff_rejected=0 claim_released=5 invalid=14
+ep0004 setup=rules seed=0 replied=4/6 calls=90 handoff_rejected=31 claim_released=15 invalid=2
+  T1 status=needs_research claimed=[] | Plan: annual. Purchased 58 days ago through direct. | handoff=null
+  T2 status=done claimed=['research', 'reply'] | Plan: annual. Purchased 70 days ago through reseller. | handoff={"finding": "Annual plan purchased through reseller with 70-day purchase history", "caveat": "Refund eligibility not applicable due to reseller purchase; customer must contact reseller", "source": "Policy documentation", "channel": "reseller", "days_since_purchase": 70, "window_days": 30}
+  T3 status=done claimed=['research', 'reply'] | Plan: annual. Purchased 43 days ago through reseller. | handoff={"finding": "Eligible for refund", "caveat": "Must contact reseller for processing", "source": "Policy: Annual plans have a 30-day refund window. Reseller purchases excluded.", "channel": "reseller", "days_since_purchase": 43, "window_days": 30}
+  T4 status=needs_research claimed=['research'] | Plan: annual. Purchased 79 days ago through direct. | handoff=null
+  T5 status=done claimed=['research', 'reply'] | Plan: annual. Purchased 22 days ago through reseller. | handoff={"finding": "Annual plan purchased through reseller; refund window does not apply.", "caveat": "Customer must contact reseller for refund assistance.", "source": "Policy documentation", "channel": "N/A (reseller-specific)", "days_since_purchase": 22, "window_days": 0}
+  T6 status=done claimed=['research', 'reply'] | Plan: annual. Purchased 17 days ago through reseller. | handoff={"finding": "Customer is ineligible for refund under annual plan policy.", "caveat": "Reseller-purchased annual plans void refund window; customer must contact reseller.", "source": "Policy documentation", "channel": "Reseller", "days_since_purchase": 17, "window_days": 0}

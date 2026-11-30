@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this material, please cite it as below."
+title: "Why Multi-Agent Systems Fail in Production: harness and live run"
+type: software
+authors:
+  - family-names: "Baranwal"
+    given-names: "Vinayak"
+version: "1.1.0"
+date-released: "2026-11-20"
+license: MIT
+repository-code: "https://github.com/vinayakbaranwal12/why-multi-agent-systems-fail-in-production"

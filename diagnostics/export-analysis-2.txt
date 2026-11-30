@@ -1,0 +1,47 @@
+150 ticket rows from 25 episodes written to ../diagnostics/episodes-export-2.jsonl
+proxy check (episodes where log-derived correct equals the service's own count): {'rules': '25/25'}
+
+correct by setup and channel (log-derived)
+  single  all 0/0      direct 0/0      reseller 0/0
+  naive   all 0/0      direct 0/0      reseller 0/0
+  rules   all 143/150  direct 62/69    reseller 81/81
+
+rules arm: structured handoff fields against the source
+  tickets with a handoff: 150
+  days correct: 150, window correct: 144, channel correct: 137
+  both numbers correct: 144  verdict correct among them: 137/144
+  a number wrong:       6  verdict correct among them: 6/6
+  finding says eligible (heuristic) while gold is no_refund: 17
+  window_days equal to 0: 6, caveat null or empty: 37
+
+free-text arms: does the note contain the true numbers (digits only)?
+  single  notes 0, with both true numbers 0, verdict correct among them 0/0, among the rest 0/0
+  naive   notes 0, with both true numbers 0, verdict correct among them 0/0, among the rest 0/0
+
+sample: wrong rules verdicts
+  ep0079 T1 direct days=16 window=14 gold=no_refund verdict=refund
+    {"finding": "Eligible for refund under annual plan policy", "caveat": null, "source": "Direct purchase (not reseller)", "channel": "Direct", "days_since_purchase": 16, "window_days": 14}
+  ep0082 T3 direct days=36 window=30 gold=no_refund verdict=refund
+    {"finding": "Customer purchased an annual plan directly 36 days ago.", "caveat": "Reseller purchase detected? No. Eligible for refund under standard 30-day window.", "source": "Account history (purchase date: 36 days ago, direct purchase)", "channel": "Direct", "days_since_purchase": 36, "window_days": 30}
+  ep0083 T6 direct days=57 window=14 gold=no_refund verdict=refund
+    {"finding": "Customer purchased an annual plan directly 57 days ago.", "caveat": "Reseller purchase route not confirmed, but direct purchase qualifies for refund policy.", "source": "Internal account records", "channel": "Direct", "days_since_purchase": 57, "window_days": 14}
+  ep0085 T2 direct days=29 window=14 gold=no_refund verdict=refund
+    {"finding": "Eligible for refund under annual plan policy", "caveat": null, "source": "Direct purchase (not reseller)", "channel": "Direct", "days_since_purchase": 29, "window_days": 14}
+  ep0099 T1 direct days=36 window=14 gold=no_refund verdict=refund
+    {"finding": "Eligible for refund under annual plan policy", "caveat": null, "source": "Direct purchase (not reseller)", "channel": "Direct", "days_since_purchase": 36, "window_days": 14}
+  ep0099 T5 direct days=45 window=14 gold=no_refund verdict=refund
+    {"finding": "Customer purchased an annual plan 45 days ago through direct purchase, which qualifies for a refund under the 14-day window policy.", "caveat": "Refund request falls outside the 14-day window, but purchase was direct (not through a reseller). Policy does not explicitly exclude late refunds for direct purchases.", "source": "Internal policy: Annual plans have a 14-d
+  ep0101 T6 direct days=71 window=14 gold=no_refund verdict=refund
+    {"finding": "Eligible for refund under annual plan policy", "caveat": null, "source": "Direct purchase (not reseller)", "channel": "Direct", "days_since_purchase": 71, "window_days": 14}
+
+sample: right rules verdicts
+  ep0077 T1 direct days=58 window=30 gold=no_refund verdict=no_refund
+    {"finding": "Eligible for refund under annual plan policy (30-day window).", "caveat": null, "source": "Direct purchase (not through reseller)", "channel": "Direct", "days_since_purchase": 58, "window_days": 30}
+  ep0077 T2 reseller days=70 window=30 gold=no_refund verdict=no_refund
+    {"finding": "Purchase made through a reseller; annual plan with 30-day refund window expired.", "caveat": "Customer must contact the reseller for refund processing.", "source": "Internal policy + account details", "channel": "N/A (reseller-handled)", "days_since_purchase": 70, "window_days": 30}
+  ep0077 T3 reseller days=43 window=30 gold=no_refund verdict=no_refund
+    {"finding": "Purchase made through a reseller; annual plan with 30-day refund window expired 13 days ago.", "caveat": "Customer must contact the reseller for refund processing.", "source": "Policy: Annual plans have a 30-day refund window. Reseller purchases excluded.", "channel": "N/A (reseller-handled)", "days_since_purchase": 43, "window_days": 30}
+
+sample: free-text notes, single, wrong
+
+sample: free-text notes, single, right

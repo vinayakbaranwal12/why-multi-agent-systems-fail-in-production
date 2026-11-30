@@ -1,0 +1,1 @@
+single seed 23: replied 6/6, correct 6, calls 30, 80.6s

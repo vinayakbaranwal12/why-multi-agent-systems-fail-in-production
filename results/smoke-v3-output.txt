@@ -1,0 +1,28 @@
+episodes per setup                                   1         1         1
+measure                                         single     naive     rules
+episodes finished (all tickets replied)              1         1         1
+episodes with a duplicate research                   0         1         0
+duplicate research runs, total                       0         7         0
+duplicate replies landed, total                      0        10         0
+log entries lost, total                              0         0         0
+episodes that lost a log entry                       0         0         0
+version retries, total                               0         0         0
+claim denials, total                                 0         0        18
+handoffs rejected, total                             0         0         0
+reseller handoffs keeping the caveat               4/4       4/4       4/4
+correct verdicts / tickets                         5/6       6/6       4/6
+reseller tickets correct / replied                 4/4       4/4       3/4
+claims released after a failure, total               0         0         0
+episodes stopped by team budget                      0         0         0
+inference 429 responses, total                       0         0         0
+inference calls that failed, total                   0         0         0
+invalid actions, total                               0         0         2
+worker runs that exited nonzero                      0         0         0
+workers that stopped: done                           1         3         3
+workers that stopped: budget                         0         0         0
+workers that stopped: deadline                       0         0         0
+workers that stopped: max_actions                    0         0         0
+model calls, mean per episode                     30.0      74.0      50.0
+tokens in, total                                  5307     13699     12525
+tokens out, total                                 1416      4012      1827
+seconds per episode, mean                         90.9      86.5      47.5

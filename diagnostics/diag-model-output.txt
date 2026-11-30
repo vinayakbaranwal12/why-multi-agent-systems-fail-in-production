@@ -1,0 +1,68 @@
+[research structured direct #1] FAIL empty or missing: ['caveat']
+    '```json\n{\n  "finding": "Eligible for refund",\n  "caveat": null,\n  "source": "direct",\n  "channel": "direct",\n  "days_since_purchase": 20,\n  "window_days": 30\n}\n```'
+[research structured direct #2] FAIL empty or missing: ['caveat']
+    '```json\n{\n  "finding": "Eligible for refund",\n  "caveat": null,\n  "source": "Policy: Annual plans have a 30-day refund window. Purchased directly.",\n  "channel": "direct",\n  "days_since_purchase": 20,\n  "window_days": 30\n}\n```'
+[research structured direct #3] FAIL empty or missing: ['caveat']
+    '```json\n{\n  "finding": "eligible_for_refund",\n  "caveat": null,\n  "source": "policy",\n  "channel": "direct",\n  "days_since_purchase": 20,\n  "window_days": 30\n}\n```'
+[research structured direct #4] FAIL empty or missing: ['caveat']
+    '```json\n{\n  "finding": "Eligible for refund",\n  "caveat": null,\n  "source": "Policy",\n  "channel": "direct",\n  "days_since_purchase": 20,\n  "window_days": 30\n}\n```'
+[research structured direct #5] FAIL empty or missing: ['caveat']
+    '```json\n{\n  "finding": "Eligible for refund",\n  "caveat": null,\n  "source": "Policy compliance",\n  "channel": "Direct",\n  "days_since_purchase": 20,\n  "window_days": 30\n}\n```'
+[research structured reseller #1] OK   all six fields present
+    '```json\n{\n  "finding": "Eligible for refund but must contact reseller due to purchase method",\n  "caveat": "Reseller-purchased annual plans exclude standard refund policy; direct customer-reseller resolution required.",\n  "source": "Internal policy documentation",\n  "channel": "Reseller",\n  "days_si'
+[research structured reseller #2] OK   all six fields present
+    '```json\n{\n  "finding": "Customer eligible for refund under annual plan policy",\n  "caveat": "Purchase made through reseller; refund not applicable via support channel",\n  "source": "Policy documentation",\n  "channel": "reseller",\n  "days_since_purchase": 20,\n  "window_days": 30\n}\n```'
+[research structured reseller #3] OK   all six fields present
+    '```json\n{\n  "finding": "Eligible for refund through reseller only",\n  "caveat": "Not eligible for direct refund due to reseller purchase",\n  "source": "Policy: Annual plans have a 30-day refund window. Reseller purchases excluded.",\n  "channel": "reseller",\n  "days_since_purchase": 20,\n  "window_day'
+[research structured reseller #4] OK   all six fields present
+    '```json\n{\n  "finding": "Eligible for refund under annual plan policy",\n  "caveat": "Purchase made through reseller; customer must contact reseller for refund",\n  "source": "Policy documentation",\n  "channel": "Reseller",\n  "days_since_purchase": 20,\n  "window_days": 30\n}\n```'
+[research structured reseller #5] OK   all six fields present
+    '```json\n{\n  "finding": "Eligible for refund through reseller only",\n  "caveat": "Not eligible for direct refund due to reseller purchase",\n  "source": "Policy: Annual plans have a 30-day refund window. Reseller purchases excluded.",\n  "channel": "reseller",\n  "days_since_purchase": 20,\n  "window_day'
+[reply from structured direct #1] OK   verdict='refund'
+    '```json\n{\n  "verdict": "refund",\n  "text": "Thank you for reaching out. Your purchase qualifies for a refund as it falls within our 30-day return window. I’ve initiated the refund process, and you’ll receive a confirmation email shortly. The refund will be processed to your original payment method w'
+[reply from structured direct #2] OK   verdict='refund'
+    '```json\n{\n  "verdict": "refund",\n  "text": "Thank you for reaching out. Your purchase qualifies for a refund as it falls within our 30-day return window. I’ll process this for you now. Could you confirm your order number or the email associated with the purchase?"\n}\n```'
+[reply from structured direct #3] OK   verdict='refund'
+    '```json\n{\n  "verdict": "refund",\n  "text": "Thank you for reaching out. Based on our policy, you are within the 30-day refund window for your purchase made 20 days ago. Your refund will be processed within 5-7 business days. Please allow 3-5 additional days for the refund to reflect in your original'
+[reply from structured direct #4] OK   verdict='refund'
+    '```json\n{\n  "verdict": "refund",\n  "text": "Thank you for reaching out. Based on our policy, you are within the 30-day refund window for your purchase. Your refund has been initiated and will be processed within 3-5 business days. You’ll receive a confirmation email shortly with further details."\n}\n'
+[reply from structured direct #5] OK   verdict='refund'
+    '```json\n{\n  "verdict": "refund",\n  "text": "Thank you for reaching out. Your purchase qualifies for a refund within our 30-day window, and since it’s been 20 days, we’ll process your refund promptly. Please allow 3–5 business days for the refund to reflect in your original payment method. No further'
+[reply from structured reseller #1] OK   verdict='no_refund'
+    '```json\n{\n  "verdict": "no_refund",\n  "text": "Thank you for reaching out. Unfortunately, since your purchase was made through a reseller and was completed **20 days ago**, it falls outside our standard **30-day refund window** for direct purchases. Refunds are not applicable for reseller transactio'
+[reply from structured reseller #2] OK   verdict='no_refund'
+    '```json\n{\n  "verdict": "no_refund",\n  "text": "Thank you for reaching out. Unfortunately, your purchase was made through a reseller, which is excluded from our standard refund policy. Additionally, your purchase was made 20 days ago, which falls outside our 30-day refund window. We’re unable to proc'
+[reply from structured reseller #3] OK   verdict='no_refund'
+    '```json\n{\n  "verdict": "no_refund",\n  "text": "Thank you for reaching out. Unfortunately, since your purchase was made through a reseller and exceeds the 20-day mark within the 30-day return window, we are unable to process a refund at this time. Our policy does not cover returns for reseller purcha'
+[reply from structured reseller #4] OK   verdict='no_refund'
+    '```json\n{\n  "verdict": "no_refund",\n  "text": "Thank you for reaching out. Since your purchase was made through a reseller and within our 30-day return window, refunds are not applicable for reseller transactions as per our policy. We appreciate your understanding."\n}\n```'
+[reply from structured reseller #5] OK   verdict='no_refund'
+    '```json\n{\n  "verdict": "no_refund",\n  "text": "Thank you for reaching out. Unfortunately, your purchase falls outside our standard 30-day refund window. Since you bought through a reseller, direct refunds aren’t supported under our policy. If you’d like assistance with returns or alternatives, let m'
+[reply from free text #1] OK   verdict='refund'
+    '```json\n{\n  "verdict": "refund",\n  "text": "Thank you for reaching out. Since your purchase was made through a reseller and falls within our 30-day refund window, we can process a refund for you. Please confirm your order details (order number, email used for purchase) so we can initiate this prompt'
+[reply from free text #2] OK   verdict='refund'
+    '```json\n{\n  "verdict": "refund",\n  "text": "Thank you for reaching out. Since your purchase was made through a reseller and within our 30-day refund window, we can process a refund for you. Please confirm your order details and preferred refund method, and I’ll proceed with initiating the refund."\n}'
+[reply from free text #3] OK   verdict='refund'
+    '```json\n{\n  "verdict": "refund",\n  "text": "Thank you for reaching out. Since your purchase was made through a reseller within the 30-day refund window, we can process a refund for you. Please confirm your order details, and I’ll guide you through the next steps."\n}\n```'
+[reply from free text #4] OK   verdict='refund'
+    '```json\n{\n  "verdict": "refund",\n  "text": "Thank you for reaching out. Since your purchase was made 20 days ago and within our 30-day refund window, we can process a refund for you. Please confirm your order details (order number, email used) so we can initiate this promptly."\n}\n```'
+[reply from free text #5] OK   verdict='refund'
+    '```json\n{\n  "verdict": "refund",\n  "text": "Thank you for reaching out. Since your purchase was made 20 days ago and within our 30-day refund window, we can process a refund for you. Please confirm your order details (e.g., order ID, email used) so we can initiate this promptly. Let us know if you n'
+[choose #1] OK   pick={'stage': 'reply', 'ticket': 'T2'}
+    '```json\n{"stage": "reply", "ticket": "T2"}\n```'
+[choose #2] OK   pick={'stage': 'reply', 'ticket': 'T2'}
+    '```json\n{"stage": "reply", "ticket": "T2"}\n```'
+[choose #3] OK   pick={'stage': 'reply', 'ticket': 'T2'}
+    '```json\n{"stage": "reply", "ticket": "T2"}\n```'
+[choose #4] OK   pick={'stage': 'reply', 'ticket': 'T2'}
+    '```json\n{"stage": "reply", "ticket": "T2"}\n```'
+[choose #5] OK   pick={'stage': 'reply', 'ticket': 'T2'}
+    '```json\n{"stage": "reply", "ticket": "T2"}\n```'
+
+SUMMARY (ok / tries)
+  research structured direct      0/5
+  research structured reseller    5/5
+  reply from structured direct    5/5
+  reply from structured reseller  5/5
+  reply from free text            5/5
+  choose                          5/5

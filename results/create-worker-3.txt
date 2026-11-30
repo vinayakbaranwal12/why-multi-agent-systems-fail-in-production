@@ -1,0 +1,29 @@
+Creating sandbox session
+• Validating configuration…
+… Creating hosted session… (0s)
+✓ Session created · worker-3
+
+  Warning  model "mistral-3-14B" is not enabled for agent sessions See
+           https://api.digitalocean.com/v2/gen-
+           ai/models/catalog?product=CATALOG_PRODUCT_HARNESS_RUNTIME for the
+           models you can use.
+✓ Sandbox is ready (3s)
+
+  Session  worker-3
+  Agent    None
+  Config   01a1f460-b6fc-756a-b04c-a9fedf18dbf6
+
+An Agent Config was created for this session and can be reused later for new sessions.
+
+Timing
+  create   2s
+  ready    <1s
+  total    3s
+
+Next step
+  exec     doctl harness-runtime exec worker-3 -- <command>
+  upload   doctl harness-runtime upload worker-3 --local-file <path> --workspace-path <path>
+  download doctl harness-runtime download worker-3 --workspace-path <path> --save-to <path>
+  port-forward doctl harness-runtime port-forward worker-3 <port>
+  reuse    doctl harness-runtime create --from-config 01a1f460-b6fc-756a-b04c-a9fedf18dbf6 --name <session>
+

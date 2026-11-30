@@ -1,0 +1,32 @@
+Written: 2026-11-19 21:14 IST
+
+Expectations (single = one worker; naive = three workers, no controls; rules = three workers with the five controls):
+1. The naive team duplicates research in almost every episode. All three workers get the same prompt at temperature 0.2, so they usually pick the same ticket.
+2. Free-text handoffs drop the reseller caveat on some reseller tickets. I expect the naive and single rates to be below 100% and the rules rate to be 100%.
+3. The rules caveat rate is mostly guaranteed by the schema, because it requires a channel field. Reseller-ticket correctness is the main comparison.
+4. The naive team loses at least one log entry in some episodes. I am unsure how often.
+5. The single agent has no claim or overwrite conflicts, but it can still drop the reseller caveat, because it also hands off through a free-text note. It can also lose log entries, because the model rewrites the whole log. The single column is the baseline for both.
+6. The rules team uses fewer model calls per episode than the naive team.
+7. Reseller-ticket correctness: rules is higher than naive. Single falls between them or matches naive. I am unsure how large the gaps are.
+8. The two three-worker setups get more inference 429s per episode than single. If 429s or failed calls exceed 5% of model calls in any setup, I report that setup's results as affected by rate limits.
+
+Scoring rules (fixed in the code before the run):
+- A verdict is correct when it equals the answer key computed from the seed: refund if the channel is direct and days since purchase are at most the refund window, otherwise no_refund.
+- A handoff keeps the caveat when the lowercased handoff contains the word reseller. Counted only on reseller tickets.
+- A duplicate research run is an accepted research claim beyond the first for a ticket. In the rules arm, a retry after a release or a 180-second expiry also counts.
+- A duplicate reply is a landed reply beyond the first. A lost log entry is a replied ticket whose T# appears nowhere in the final log.
+- A reply whose verdict is not refund or no_refund is not posted and counts as an invalid action.
+- Model: mistral-3-14B, temperature 0.2, max_completion_tokens 400.
+
+Kit history (before this file was written):
+- Kit v1 named llama3.3-70b-instruct, which is not available on serverless inference. The run stopped at the model check. Nothing was run.
+- Kit v2 used mistral-3-14B. One smoke episode per setup showed two kit problems. The rules team could not finish the two direct tickets, because the handoff schema required a non-empty caveat and the model returns null for direct purchases. Replies also failed to parse when the text field held raw line breaks.
+- Kit v3 (this file) makes caveat optional on the ticket service and parses model JSON with strict=False. The v2 smoke numbers are not part of the results.
+
+Kit hashes (frozen):
+794a1887faf01ab246098a21c29d6b2efa74f2f1732994174c06f43111da0a0d  live-run/mock_api.py
+78e8c1d335ad13d905903804779a0f6f1e0962c01498c20e82f376eeef6855e2  live-run/worker.py
+8ab72cd6023773442301a6977d9d94c507b4cabb2138e41c42dcca45766504c0  live-run/run_live.py
+8b9b4b2e69e110eadb18ec81040755ff2157172ec4c6df1265a16a68c1d73d63  live-run/analyze.py
+e16e7433038f49fe8527c109a3f99e50cb461974f04eb2c3bb5bce2934c6b0f5  live-run/sandbox.yaml
+2988f48c61329f845af371114ae93c1f5303a54ba73f48caffa224815a15f7c4  live-run/RUNBOOK.md
